@@ -1,0 +1,176 @@
+{
+  "testRunAt": "2026-12-18T18:09:30.054Z",
+  "passed": 24,
+  "total": 24,
+  "details": [
+    {
+      "label": "API health check",
+      "passed": true,
+      "detail": "{\"status\":\"ok\",\"service\":\"OrderLock\",\"paymentAdapter\":\"VERIFICATION_SANDBOX\"}"
+    },
+    {
+      "label": "Invalid credentials rejected",
+      "passed": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "label": "Invalid email schema rejected",
+      "passed": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "label": "Valid login returns JWT",
+      "passed": true,
+      "detail": "merchant: Northstar Wholesale"
+    },
+    {
+      "label": "Protected route rejects no-token request",
+      "passed": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "label": "Create order succeeds",
+      "passed": true,
+      "detail": "ID: ORD-A562B1A4"
+    },
+    {
+      "label": "Invalid order input rejected",
+      "passed": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "label": "List orders returns array",
+      "passed": true,
+      "detail": "count: 3"
+    },
+    {
+      "label": "Dispatch blocked before payment",
+      "passed": true,
+      "detail": "Dispatch blocked: full verified payment is required"
+    },
+    {
+      "label": "Partial payment accepted",
+      "passed": true,
+      "detail": "status: PARTIALLY_PAID"
+    },
+    {
+      "label": "Dispatch still blocked after partial payment",
+      "passed": true,
+      "detail": "dispatch_status: BLOCKED"
+    },
+    {
+      "label": "Duplicate transaction reference rejected",
+      "passed": true,
+      "detail": "Transaction reference already used"
+    },
+    {
+      "label": "Overpayment rejected",
+      "passed": true,
+      "detail": "Payment exceeds outstanding order amount"
+    },
+    {
+      "label": "Full payment sets status to PAID",
+      "passed": true,
+      "detail": "status: PAID"
+    },
+    {
+      "label": "Dispatch eligibility set to ELIGIBLE after full payment",
+      "passed": true,
+      "detail": "dispatch_status: ELIGIBLE"
+    },
+    {
+      "label": "Dispatch succeeds after full payment",
+      "passed": true,
+      "detail": "dispatch_status: DISPATCHED"
+    },
+    {
+      "label": "Double dispatch rejected",
+      "passed": true,
+      "detail": "Order already dispatched"
+    },
+    {
+      "label": "Audit trail returns events",
+      "passed": true,
+      "detail": "events: 16"
+    },
+    {
+      "label": "Audit events have SHA-256 hash chain",
+      "passed": true,
+      "detail": "all hashes 64 chars"
+    },
+    {
+      "label": "ORDER_CREATED event exists in audit",
+      "passed": true,
+      "detail": "ORDER_DISPATCHED, PAYMENT_ACCEPTED, DUPLICATE_PAYMENT_REJECTED, ORDER_CREATED, DEMO_PAYMENT_ACCEPTED, DEMO_ACCOUNT_CREATED"
+    },
+    {
+      "label": "PAYMENT_ACCEPTED event exists in audit",
+      "passed": true,
+      "detail": "ORDER_DISPATCHED, PAYMENT_ACCEPTED, DUPLICATE_PAYMENT_REJECTED, ORDER_CREATED, DEMO_PAYMENT_ACCEPTED, DEMO_ACCOUNT_CREATED"
+    },
+    {
+      "label": "DUPLICATE_PAYMENT_REJECTED event exists in audit",
+      "passed": true,
+      "detail": "ORDER_DISPATCHED, PAYMENT_ACCEPTED, DUPLICATE_PAYMENT_REJECTED, ORDER_CREATED, DEMO_PAYMENT_ACCEPTED, DEMO_ACCOUNT_CREATED"
+    },
+    {
+      "label": "ORDER_DISPATCHED event exists in audit",
+      "passed": true,
+      "detail": "ORDER_DISPATCHED, PAYMENT_ACCEPTED, DUPLICATE_PAYMENT_REJECTED, ORDER_CREATED, DEMO_PAYMENT_ACCEPTED, DEMO_ACCOUNT_CREATED"
+    },
+    {
+      "label": "Dashboard returns stats",
+      "passed": true,
+      "detail": "{\"orders\":3,\"paid\":3,\"pending\":0,\"dispatched\":3}"
+    }
+  ],
+  "sampleOrderId": "ORD-A562B1A4",
+  "auditSample": [
+    {
+      "id": 16,
+      "entity_type": "order",
+      "entity_id": "ORD-A562B1A4",
+      "action": "ORDER_DISPATCHED",
+      "details_json": "{}",
+      "created_at": "2026-12-18T18:09:30.043Z",
+      "previous_hash": "5b6438ab770bf6b012d9b7ab0eaf8d827a26fd21fb449c573b9546b29ae3c436",
+      "event_hash": "dd4f1e334f7e98b04979caac771953dfa6670ebe200421a262a9ba83f3afad5d"
+    },
+    {
+      "id": 15,
+      "entity_type": "payment",
+      "entity_id": "PAY-7A740133",
+      "action": "PAYMENT_ACCEPTED",
+      "details_json": "{\"orderId\":\"ORD-A562B1A4\",\"amountPaise\":100000,\"transactionRef\":\"TXN-FINAL-1797617370038\"}",
+      "created_at": "2026-12-18T18:09:30.040Z",
+      "previous_hash": "1d8edc5d60addc4256fefb37a3451dc46113da1f7d126388986a9c56e9b58d0b",
+      "event_hash": "5b6438ab770bf6b012d9b7ab0eaf8d827a26fd21fb449c573b9546b29ae3c436"
+    },
+    {
+      "id": 14,
+      "entity_type": "payment",
+      "entity_id": "TXN-DUP-1797617370026",
+      "action": "DUPLICATE_PAYMENT_REJECTED",
+      "details_json": "{\"orderId\":\"ORD-A562B1A4\"}",
+      "created_at": "2026-12-18T18:09:30.031Z",
+      "previous_hash": "6af62d5cd27a83e03fae4205da04af77447ec09f26ea18a55c954702c8ee7463",
+      "event_hash": "1d8edc5d60addc4256fefb37a3451dc46113da1f7d126388986a9c56e9b58d0b"
+    },
+    {
+      "id": 13,
+      "entity_type": "payment",
+      "entity_id": "PAY-17BD0872",
+      "action": "PAYMENT_ACCEPTED",
+      "details_json": "{\"orderId\":\"ORD-A562B1A4\",\"amountPaise\":50000,\"transactionRef\":\"TXN-DUP-1797617370026\"}",
+      "created_at": "2026-12-18T18:09:30.028Z",
+      "previous_hash": "049f8b9839cfece89a855cae3f568028e85e6af211ec6ee3ffa8deb449c551e0",
+      "event_hash": "6af62d5cd27a83e03fae4205da04af77447ec09f26ea18a55c954702c8ee7463"
+    }
+  ],
+  "dashboardStats": {
+    "orders": 3,
+    "paid": 3,
+    "pending": 0,
+    "dispatched": 3
+  }
+}
